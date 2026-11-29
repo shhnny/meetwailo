@@ -10,8 +10,9 @@ return [
         'https://wailo.vercel.app',
     ],
 
-    'allowed_origins_patterns' => [],
-
+    'allowed_origins_patterns' => [
+        '#^https://wailo-[a-z0-9-]+-shhnny\.vercel\.app$#',
+    ],
     'allowed_headers' => ['*'],
 
     'exposed_headers' => [],
