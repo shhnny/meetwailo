@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff7f0;
+  --color-ink: #2b1d16;
+  --color-muted: #5a4a42;
+  --color-soft: #6b5a50;
+  --color-sand: #f3e8e0;
+  --color-line: #e5d3c7;
+  --color-peach: #ffd9c7;
+  --color-coral: #c2410c;
+  --color-berry: #be185d;
+  --color-lime: #d9f277;
+  --color-lime-soft: #ecfccb;
+  --color-lime-ink: #3f6212;
+  --color-danger: #b91c1c;
+
+  --font-display: "Lora", serif;
+  --font-sans: "DM Sans", sans-serif;
+
+  --radius-card: 2rem;
+  --shadow-soft: 0 10px 30px rgba(194, 65, 12, 0.1);
+
+  --animate-bob: bob 3s ease-in-out infinite;
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Active nav icon: white circle with a coral-to-berry ring */
+.ring-gradient {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #c2410c, #be185d) border-box;
+}
