@@ -48,7 +48,7 @@ const isActive = (item) => item.match(route.path)
   <aside class="fixed inset-y-0 left-0 hidden w-64 flex-col justify-between border-r border-line bg-white/60 p-6 md:flex">
     <div>
       <p class="font-display text-2xl font-semibold">WAILO</p>
-      <p class="text-sm text-muted">Good things take time.</p>
+      <p class="text-sm text-muted">good things take time.</p>
       <nav aria-label="Main" class="mt-8 flex flex-col gap-1">
         <RouterLink
           v-for="item in [...items, profile]"

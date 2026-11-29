@@ -1,10 +1,14 @@
+// Friendlier field names than Laravel's defaults ("category id", "submitted at").
+const tidy = (message) =>
+  message.replace(/category id/g, 'category').replace(/submitted at/g, 'date submitted')
+
 /** Turn an Axios error into { fields: { name: 'first message' }, message: 'general message' }. */
 export function parseErrors(error) {
   const res = error.response
 
   if (res?.status === 422) {
     const fields = Object.fromEntries(
-      Object.entries(res.data?.errors ?? {}).map(([key, messages]) => [key, messages[0]]),
+      Object.entries(res.data?.errors ?? {}).map(([key, messages]) => [key, tidy(messages[0])]),
     )
     return { fields, message: '' }
   }

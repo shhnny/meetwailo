@@ -1,8 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuth } from '@/stores/auth'
 
-const ComingSoon = () => import('@/views/ComingSoonView.vue')
-
 const router = createRouter({
   history: createWebHistory(),
   routes: [
@@ -15,11 +13,12 @@ const router = createRouter({
       meta: { requiresAuth: true },
       children: [
         { path: '', name: 'dashboard', component: () => import('@/views/DashboardView.vue') },
-        { path: 'items', name: 'items', component: ComingSoon, props: { title: 'My waiting list' } },
-        { path: 'items/new', name: 'item-new', component: ComingSoon, props: { title: 'Add waiting item' } },
-        { path: 'items/:id', name: 'item-show', component: ComingSoon, props: { title: 'Item details' } },
-        { path: 'history', name: 'history', component: ComingSoon, props: { title: 'History' } },
-        { path: 'profile', name: 'profile', component: ComingSoon, props: { title: 'My profile' } },
+        { path: 'items', name: 'items', component: () => import('@/views/ItemsListView.vue') },
+        { path: 'items/new', name: 'item-new', component: () => import('@/views/ItemFormView.vue') },
+        { path: 'items/:id(\\d+)', name: 'item-show', component: () => import('@/views/ItemDetailView.vue') },
+        { path: 'items/:id(\\d+)/edit', name: 'item-edit', component: () => import('@/views/ItemFormView.vue') },
+        { path: 'history', name: 'history', component: () => import('@/views/HistoryView.vue') },
+        { path: 'profile', name: 'profile', component: () => import('@/views/ProfileView.vue') },
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },

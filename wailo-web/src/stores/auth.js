@@ -35,6 +35,16 @@ export function useAuth() {
       const { data } = await api.get('/user')
       state.user = data
     },
+    /** PATCH /user: name, email, or password (+ password_confirmation + current_password). */
+    async updateProfile(payload) {
+      const { data } = await api.patch('/user', payload)
+      state.user = data
+    },
+    /** PATCH /settings: { reminder_days_before }. */
+    async updateSettings(payload) {
+      const { data } = await api.patch('/settings', payload)
+      if (state.user) state.user.settings = data
+    },
     async logout() {
       try {
         await api.post('/logout')
