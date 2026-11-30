@@ -3,6 +3,7 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import api from '@/lib/api'
 import FormField from '@/components/FormField.vue'
+import CategoryPicker from '@/components/CategoryPicker.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import Icon from '@/components/Icon.vue'
 import { parseErrors } from '@/lib/errors'
@@ -22,11 +23,6 @@ const saving = ref(false)
 const pageLoading = ref(true)
 const loadError = ref('')
 const today = todayISO()
-
-const categoryOptions = computed(() => [
-  { value: '', label: 'Choose a category' },
-  ...categories.value.map((c) => ({ value: String(c.id), label: c.name })),
-])
 
 onMounted(async () => {
   try {
@@ -92,14 +88,14 @@ async function submit() {
 
     <form v-else class="mt-5 flex flex-col gap-4" novalidate @submit.prevent="submit">
       <FormField v-model="form.title" label="Title" placeholder="e.g. Internship application" :error="errors.title" />
-      <FormField v-model="form.category_id" label="Category" as="select" :options="categoryOptions" :error="errors.category_id" />
+      <CategoryPicker v-model="form.category_id" :categories="categories" :error="errors.category_id" />
       <FormField v-model="form.description" label="Notes" as="textarea" placeholder="Anything worth remembering (optional)" :error="errors.description" />
       <div class="grid grid-cols-2 gap-3">
         <FormField v-model="form.submitted_at" label="Date submitted" type="date" :max="today" :error="errors.submitted_at" />
         <FormField v-model="form.expected_date" label="Expected date" type="date" :min="form.submitted_at" :error="errors.expected_date" />
       </div>
 
-      <p v-if="!isEdit" class="flex items-center gap-2 rounded-2xl bg-peach/50 px-4 py-3 text-sm text-coral">
+      <p v-if="!isEdit" class="rounded-2xl bg-peach/50 px-4 py-3 text-sm text-coral">
         Status starts as Pending. You can update it anytime.
       </p>
       <p v-if="message" role="alert" class="text-sm text-danger">{{ message }}</p>

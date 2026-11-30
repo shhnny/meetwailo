@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import FormField from '@/components/FormField.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import Icon from '@/components/Icon.vue'
+import Avatar from '@/components/Avatar.vue'
 import { useAuth } from '@/stores/auth'
 import { parseErrors } from '@/lib/errors'
 
@@ -103,12 +104,7 @@ async function logout() {
     <h1 class="font-display text-3xl font-semibold">My profile</h1>
 
     <div class="flex items-center gap-3.5">
-      <div class="flex h-14 w-14 items-center justify-center rounded-full bg-lime">
-        <svg width="32" height="24" viewBox="0 0 26 20" aria-hidden="true">
-          <ellipse cx="8" cy="9" rx="2.4" ry="3.6" fill="#2B1D16" />
-          <ellipse cx="18" cy="9" rx="2.4" ry="3.6" fill="#2B1D16" />
-        </svg>
-      </div>
+      <Avatar :user="user" :size="56" />
       <div class="min-w-0">
         <p class="truncate font-display text-[22px] font-semibold leading-7">{{ user?.name }}</p>
         <p class="truncate text-sm text-muted">{{ user?.email }}</p>

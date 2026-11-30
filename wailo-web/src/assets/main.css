@@ -41,3 +41,34 @@ body {
     linear-gradient(#fff, #fff) padding-box,
     linear-gradient(135deg, #c2410c, #be185d) border-box;
 }
+
+/* ---------- Dark theme ----------
+   Switched by <html data-theme="dark"> (see src/lib/theme.js).
+   The tokens above are re-colored, then the few places that use plain white are mapped to a dark card color. */
+:root { color-scheme: light; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-cream: #1a120e;
+  --color-ink: #fbefe6;
+  --color-muted: #d6c3b8;
+  --color-soft: #bba698;
+  --color-sand: #2e211b;
+  --color-line: #43332b;
+  --color-peach: #4a2a1d;
+  --color-lime-soft: #232e17;
+  --color-lime-ink: #d9f277;
+  --color-danger: #f87171;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="dark"] .bg-white { background-color: #261b16; }
+:root[data-theme="dark"] .bg-white\/60 { background-color: rgb(38 27 22 / 0.6); }
+:root[data-theme="dark"] .from-white { --tw-gradient-from: #261b16; }
+:root[data-theme="dark"] .bg-ink.text-white { color: var(--color-cream); }
+:root[data-theme="dark"] .text-coral { color: #fb923c; }
+:root[data-theme="dark"] .ring-gradient {
+  background:
+    linear-gradient(#261b16, #261b16) padding-box,
+    linear-gradient(135deg, #c2410c, #be185d) border-box;
+}
