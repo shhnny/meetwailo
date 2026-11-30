@@ -6,6 +6,7 @@ import { usePagedList } from '@/composables/usePagedList'
 import FilterChips from '@/components/FilterChips.vue'
 import ItemCard from '@/components/ItemCard.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import ListSkeleton from '@/components/ListSkeleton.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import Icon from '@/components/Icon.vue'
 
@@ -93,7 +94,7 @@ onMounted(async () => {
         <button type="button" class="font-semibold underline" @click="reload">Try again</button>
       </p>
 
-      <p v-else-if="!loaded" class="text-muted">Loading…</p>
+      <ListSkeleton v-else-if="!loaded" />
 
       <EmptyState
         v-else-if="!items.length && hasFilters"

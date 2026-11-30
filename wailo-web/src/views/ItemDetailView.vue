@@ -7,6 +7,7 @@ import StatusBadge from '@/components/StatusBadge.vue'
 import FilterChips from '@/components/FilterChips.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
+import DetailSkeleton from '@/components/DetailSkeleton.vue'
 import Icon from '@/components/Icon.vue'
 import { mascotMessages } from '@/lib/mascot'
 import { STATUSES, statusLabel } from '@/lib/status'
@@ -96,7 +97,7 @@ const entryTitle = (h) =>
 
 <template>
   <div>
-    <p v-if="loading" class="text-muted">Loading…</p>
+    <DetailSkeleton v-if="loading" />
 
     <div v-else-if="loadError">
       <p role="alert" class="text-danger">{{ loadError }}</p>

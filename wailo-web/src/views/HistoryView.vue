@@ -4,6 +4,7 @@ import { usePagedList } from '@/composables/usePagedList'
 import Mascot from '@/components/Mascot.vue'
 import ItemCard from '@/components/ItemCard.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import ListSkeleton from '@/components/ListSkeleton.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import { mascotMessages } from '@/lib/mascot'
 
@@ -62,7 +63,7 @@ const emptyText = computed(() =>
         {{ error }}
         <button type="button" class="font-semibold underline" @click="reload">Try again</button>
       </p>
-      <p v-else-if="!loaded" class="text-muted">Loading…</p>
+      <ListSkeleton v-else-if="!loaded" />
       <EmptyState v-else-if="!items.length" title="Nothing here yet" :text="emptyText" />
       <template v-else>
         <ul class="flex flex-col gap-3">

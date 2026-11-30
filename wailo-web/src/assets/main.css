@@ -26,6 +26,27 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-4px); }
   }
+
+  /* Walking turtle (loading screens) */
+  --animate-step: step 0.8s ease-in-out infinite;
+  @keyframes step {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  --animate-foot-a: foot-a 0.8s ease-in-out infinite;
+  @keyframes foot-a {
+    0%, 100% { transform: translate(-5px, 0); }
+    50% { transform: translate(5px, -3px); }
+  }
+  --animate-foot-b: foot-b 0.8s ease-in-out infinite;
+  @keyframes foot-b {
+    0%, 100% { transform: translate(5px, -3px); }
+    50% { transform: translate(-5px, 0); }
+  }
+  --animate-ground: ground 0.8s linear infinite;
+  @keyframes ground {
+    to { stroke-dashoffset: 24; }
+  }
 }
 
 body {

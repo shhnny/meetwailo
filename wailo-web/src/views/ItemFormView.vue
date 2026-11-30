@@ -6,6 +6,7 @@ import FormField from '@/components/FormField.vue'
 import CategoryPicker from '@/components/CategoryPicker.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import Icon from '@/components/Icon.vue'
+import FormSkeleton from '@/components/FormSkeleton.vue'
 import { parseErrors } from '@/lib/errors'
 import { todayISO } from '@/lib/format'
 
@@ -83,7 +84,7 @@ async function submit() {
     </div>
     <p v-if="!isEdit" class="mt-3 text-muted">What are you waiting for? I'll keep an eye on it.</p>
 
-    <p v-if="pageLoading" class="mt-6 text-muted">Loading…</p>
+    <FormSkeleton v-if="pageLoading" class="mt-5" />
     <p v-else-if="loadError" role="alert" class="mt-6 text-danger">{{ loadError }}</p>
 
     <form v-else class="mt-5 flex flex-col gap-4" novalidate @submit.prevent="submit">

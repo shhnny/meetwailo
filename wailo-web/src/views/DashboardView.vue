@@ -6,6 +6,7 @@ import Mascot from '@/components/Mascot.vue'
 import Icon from '@/components/Icon.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import ItemCard from '@/components/ItemCard.vue'
+import DashboardSkeleton from '@/components/DashboardSkeleton.vue'
 import Avatar from '@/components/Avatar.vue'
 import { useAuth } from '@/stores/auth'
 import { useTheme } from '@/lib/theme'
@@ -65,7 +66,7 @@ const isClosed = (item) => ['completed', 'cancelled'].includes(item.status)
       <button type="button" class="font-semibold underline" @click="load">Try again</button>
     </p>
 
-    <p v-else-if="!data" class="text-muted">Loading…</p>
+    <DashboardSkeleton v-else-if="!data" />
 
     <template v-else>
       <!-- Top row -->
