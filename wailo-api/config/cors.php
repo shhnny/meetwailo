@@ -8,6 +8,7 @@ return [
     'allowed_origins' => [
         'http://localhost:5173',
         'https://wailo.vercel.app',
+        'https://localhost',
     ],
 
     'allowed_origins_patterns' => [
