@@ -63,11 +63,17 @@ class GeminiChatService
         }
 
         if ($response->failed()) {
-            // Log the status only, never the conversation text.
+            // Google's own error text and typed details name the real cause.
+            // Only whitelisted fields are logged: never the key, request headers or chat text.
+            $error = $response->json('error');
+
             Log::error('Gemini request failed.', [
                 'http_status' => $response->status(),
-                'error_status' => data_get($response->json(), 'error.status'),
+                'error_status' => data_get($error, 'status'),
+                'error_message' => $this->safeText(data_get($error, 'message')),
+                'error_details' => $this->safeDetails(data_get($error, 'details')),
             ]);
+
             throw ChatException::unavailable();
         }
 
@@ -90,5 +96,100 @@ class GeminiChatService
         }
 
         return $text;
+    }
+
+    /** Shorten a string from Google's error and strip anything that looks like an API key. */
+    private function safeText(mixed $value, int $limit = 500): ?string
+    {
+        if (! is_string($value) || $value === '') {
+            return null;
+        }
+
+        $key = (string) config('chat.gemini.key');
+
+        if ($key !== '') {
+            $value = str_replace($key, '[redacted]', $value);
+        }
+
+        $value = (string) preg_replace('/AIza[0-9A-Za-z_\-]{20,}/', '[redacted]', $value);
+
+        return mb_strimwidth($value, 0, $limit, '…');
+    }
+    /**
+     * Keep only the useful parts of error.details.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function safeDetails(mixed $details): array
+    {
+        if (! is_array($details)) {
+            return [];
+        }
+
+        $pick = function (array $row, array $keys): array {
+            $picked = [];
+
+            foreach ($keys as $key) {
+                $text = $this->safeText($row[$key] ?? null, 300);
+
+                if ($text !== null) {
+                    $picked[$key] = $text;
+                }
+            }
+
+            return $picked;
+        };
+
+        $lists = [
+            'violations' => ['type', 'subject', 'description', 'quotaMetric', 'quotaId'],
+            'fieldViolations' => ['field', 'description'],
+            'links' => ['description', 'url'],
+        ];
+
+        $out = [];
+
+        foreach (array_slice($details, 0, 5) as $detail) {
+            if (! is_array($detail)) {
+                continue;
+            }
+
+            $type = (string) ($detail['@type'] ?? '');
+
+            $entry = [
+                'type' => $type === ''
+                    ? null
+                    : (str_contains($type, '.') ? substr(strrchr($type, '.'), 1) : $type),
+            ] + $pick($detail, ['reason', 'domain']);
+
+            if (is_array($detail['metadata'] ?? null)) {
+                $metaKeys = array_filter(
+                    array_keys($detail['metadata']),
+                    fn ($k) => is_string($k) && preg_match(
+                        '/^(service|consumer|container_?info|location|region|model|.*quota.*|.*limit.*)$/i',
+                        $k
+                    ),
+                );
+
+                $entry['metadata'] = $pick(
+                    $detail['metadata'],
+                    array_slice(array_values($metaKeys), 0, 10)
+                );
+            }
+
+            foreach ($lists as $listKey => $keys) {
+                foreach (array_slice((array) ($detail[$listKey] ?? []), 0, 5) as $row) {
+                    if (is_array($row)) {
+                        $entry[$listKey][] = $pick($row, $keys);
+                    }
+                }
+            }
+
+            $out[] = array_filter(
+                $entry,
+                fn ($value) => $value !== null && $value !== []
+            );
+        }
+
+        return $out;
     }
 }
