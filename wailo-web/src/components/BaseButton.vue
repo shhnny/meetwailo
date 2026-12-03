@@ -24,7 +24,7 @@ defineProps({
   >
     <span
       v-if="loading"
-      class="mr-1 h-3 w-3 animate-spin rounded-full border-2 border-white/40 border-t-white"
+      class="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
       aria-hidden="true"
     />
     <slot />

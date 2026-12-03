@@ -9,6 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@capacitor/android": "^8.4.3",
+    "@capacitor/core": "^8.4.3",
+    "@otakit/capacitor-updater": "^3.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "axios": "^1.21.1",
     "tailwindcss": "^4.3.5",
@@ -16,6 +19,7 @@
     "vue-router": "^5.5.3"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.4.3",
     "@vitejs/plugin-vue": "^6.0.8",
     "vite": "^8.2.2",
     "vite-plugin-vue-devtools": "^8.2.1"

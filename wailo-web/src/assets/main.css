@@ -93,3 +93,19 @@ body {
     linear-gradient(#261b16, #261b16) padding-box,
     linear-gradient(135deg, #c2410c, #be185d) border-box;
 }
+
+/* Soft pastel glow behind the chat welcome card */
+.chat-glow {
+  background-image:
+    radial-gradient(circle at 12% 90%, #d8f6c6 0, transparent 42%),
+    radial-gradient(circle at 92% 74%, #dcd6ff 0, transparent 48%),
+    radial-gradient(circle at 96% 30%, #ffd0d6 0, transparent 42%),
+    radial-gradient(circle at 45% 100%, #cdf1f4 0, transparent 40%);
+}
+:root[data-theme="dark"] .chat-glow {
+  background-image:
+    radial-gradient(circle at 12% 90%, rgb(120 200 100 / 0.16) 0, transparent 42%),
+    radial-gradient(circle at 92% 74%, rgb(130 120 255 / 0.18) 0, transparent 48%),
+    radial-gradient(circle at 96% 30%, rgb(255 110 130 / 0.16) 0, transparent 42%),
+    radial-gradient(circle at 45% 100%, rgb(90 200 210 / 0.14) 0, transparent 40%);
+}

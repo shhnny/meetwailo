@@ -2,6 +2,7 @@
 import { useRoute, RouterLink } from 'vue-router'
 import Icon from '@/components/Icon.vue'
 
+defineProps({ hideMobile: { type: Boolean, default: false } })
 defineEmits(['logout'])
 
 const route = useRoute()
@@ -12,6 +13,7 @@ const items = [
   { name: 'item-new', label: 'Add new item', to: '/app/items/new', icon: 'plus', match: (p) => p === '/app/items/new' },
   { name: 'history', label: 'History', to: '/app/history', icon: 'history', match: (p) => p.startsWith('/app/history') },
 ]
+const chat = { name: 'chat', label: 'Chat with Wailo', to: '/app/chat', icon: 'chat', match: (p) => p.startsWith('/app/chat') }
 const profile = { name: 'profile', label: 'My profile', to: '/app/profile', icon: 'user', match: (p) => p.startsWith('/app/profile') }
 
 const isActive = (item) => item.match(route.path)
@@ -19,7 +21,7 @@ const isActive = (item) => item.match(route.path)
 
 <template>
   <!-- Mobile: floating pill + separate profile button -->
-  <nav aria-label="Main" class="fixed inset-x-5 bottom-6 z-20 flex gap-2.5 md:hidden">
+  <nav v-if="!hideMobile" aria-label="Main" class="fixed inset-x-5 bottom-6 z-20 flex gap-2.5 md:hidden">
     <div class="flex flex-1 items-center justify-around rounded-full bg-white p-2 shadow-soft">
       <RouterLink
         v-for="item in items"
@@ -48,10 +50,10 @@ const isActive = (item) => item.match(route.path)
   <aside class="fixed inset-y-0 left-0 hidden w-64 flex-col justify-between border-r border-line bg-white/60 p-6 md:flex">
     <div>
       <p class="font-display text-2xl font-semibold">WAILO</p>
-      <p class="text-m text-muted">good things take time.</p>
+      <p class="text-sm text-muted">Good things take time.</p>
       <nav aria-label="Main" class="mt-8 flex flex-col gap-1">
         <RouterLink
-          v-for="item in [...items, profile]"
+          v-for="item in [...items, chat, profile]"
           :key="item.name"
           :to="item.to"
           :aria-current="isActive(item) ? 'page' : undefined"

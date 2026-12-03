@@ -83,6 +83,9 @@ const isClosed = (item) => ['completed', 'cancelled'].includes(item.status)
             Overdue · {{ counts.overdue }}
           </RouterLink>
           <span v-else class="flex h-11 items-center rounded-full bg-white px-5 font-medium text-lime-ink shadow-soft">All on time</span>
+          <RouterLink to="/app/chat" aria-label="Chat with Wailo" class="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-soft">
+            <Icon name="chat" :size="22" />
+          </RouterLink>
           <button
             type="button"
             :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"

@@ -1,0 +1,10 @@
+{
+  "appId": "com.shhnny.wailo",
+  "appName": "wailo",
+  "webDir": "dist",
+  "plugins": {
+    "OtaKit": {
+      "appId": "4fe39914-9cf6-4b95-bdca-cb63d7a5f7cb"
+    }
+  }
+}

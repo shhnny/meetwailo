@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\StatusController;
@@ -26,4 +27,16 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::apiResource('waiting-items', WaitingItemController::class);
     Route::post('/waiting-items/{waitingItem}/status', [StatusController::class, 'update']);
+
+    // Chat with Wailo
+    Route::prefix('chat')->group(function () {
+        Route::get('/conversations', [ChatController::class, 'index']);
+        Route::get('/conversations/{conversation}', [ChatController::class, 'show']);
+        Route::delete('/conversations/{conversation}', [ChatController::class, 'destroy']);
+
+        Route::middleware('throttle:chat')->group(function () {
+            Route::post('/conversations', [ChatController::class, 'store']);
+            Route::post('/conversations/{conversation}/messages', [ChatController::class, 'send']);
+        });
+    });
 });
